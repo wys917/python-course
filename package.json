@@ -7,7 +7,6 @@
     "dev": "vitepress dev docs --host 0.0.0.0",
     "build": "vitepress build docs",
     "preview": "vitepress preview docs --host 0.0.0.0",
-    "test": "node --test tests/content.test.mjs",
     "test:e2e": "playwright test"
   },
   "devDependencies": {

@@ -1,7 +1,7 @@
 """Import the supplied Markdown without altering the source file."""
 from pathlib import Path
 import re
-source = Path('2026下-PTA测试2_题目与答案解析.md').read_text()
+source = Path('materials/2026下-PTA测试2_题目与答案解析.md').read_text()
 groups = [('judgment', '判断题', 17), ('choice', '单选题', 6), ('blank', '填空题', 11), ('programming', '编程题', 7)]
 sections = re.split(r'^## .+$', source, flags=re.M)[1:]
 output = ['''---
