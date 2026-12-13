@@ -4,7 +4,7 @@ import { withBase } from 'vitepress'
 import Icon from './Icon.vue'
 
 // 每次发布新通知时修改版本号，访客会再看到一次
-const VERSION = '2026-12-13-quiz03'
+const VERSION = '2026-12-13-quiz03-hw05'
 const STORAGE_KEY = 'update-notice-seen'
 const open = ref(false)
 
@@ -40,6 +40,10 @@ onUnmounted(() => {
           <li>
             <strong>第三次上机小测</strong>已更新，共 50 题，涵盖集合、字典与函数，附参考答案与解析。
             <a :href="withBase('/quizzes/quiz-03.html')" @click="close">查看解析</a>
+          </li>
+          <li>
+            <strong>第5章作业</strong>已上线，共 40 题，涵盖集合和字典，附参考答案与解析。
+            <a :href="withBase('/assignments/homework-05.html')" @click="close">去看看</a>
           </li>
           <li>
             <strong>自动组题</strong>上线：按章节和题型随机组卷，交卷后自动判分。

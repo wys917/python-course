@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem('update-notice-seen', '2026-12-13-quiz03')
+    localStorage.setItem('update-notice-seen', '2026-12-13-quiz03-hw05')
   })
   await page.goto('/', { waitUntil: 'networkidle' })
 })
@@ -105,7 +105,7 @@ test('mobile navigation, question contents and layout fit viewport', async ({ pa
 test('collections, local images and all topic chapters render', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', e => errors.push(e.message))
-  for (const [url, count] of [['/assignments/homework-01.html',31],['/assignments/homework-02.html',63],['/assignments/homework-03.html',63],['/assignments/homework-04.html',48],['/quizzes/quiz-01.html',42],['/quizzes/quiz-03.html',50]] as const) {
+  for (const [url, count] of [['/assignments/homework-01.html',31],['/assignments/homework-02.html',63],['/assignments/homework-03.html',63],['/assignments/homework-04.html',48],['/assignments/homework-05.html',40],['/quizzes/quiz-01.html',42],['/quizzes/quiz-03.html',50]] as const) {
     await page.goto(url, { waitUntil: 'networkidle' })
     await expect(page.locator('.question-card')).toHaveCount(count)
     await expect(page.locator('.answer-toggle[aria-expanded="false"]')).toHaveCount(count)

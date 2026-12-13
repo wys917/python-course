@@ -41,6 +41,7 @@ const SOURCES: { file: string; name: string; chapter?: number }[] = [
   { file: 'assignments/homework-02.md', name: '第2章作业', chapter: 2 },
   { file: 'assignments/homework-03.md', name: '第3章作业', chapter: 3 },
   { file: 'assignments/homework-04.md', name: '第4章作业', chapter: 4 },
+  { file: 'assignments/homework-05.md', name: '第5章作业', chapter: 5 },
   // 前两次小测按覆盖的最高章节归类，第三次小测按题目区分第 5、6 章。
   { file: 'quizzes/quiz-01.md', name: '第一次上机小测', chapter: 2 },
   { file: 'quizzes/quiz-02.md', name: '第二次上机小测', chapter: 4 },

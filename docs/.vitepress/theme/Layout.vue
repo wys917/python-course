@@ -23,6 +23,7 @@ const currentHeading = ref('')
 const currentSection = ref('')
 
 const updates = [
+  { title: '第5章作业', description: '集合和字典，附参考答案与解析。', count: '40 题', href: '/assignments/homework-05.html', isNew: true },
   { title: '第三次上机小测', description: '集合、字典与函数，附参考答案与解析。', count: '50 题', href: '/quizzes/quiz-03.html', isNew: true },
   { title: '自动组题', description: '按章节和题型随机组卷，交卷后自动判分，编程题按样例运行判分。', count: '新功能', href: '/practice/', isNew: true },
   { title: '课程知识点', description: '第 1–8 章讲解，面向零基础重写。', count: '8 章', href: '/topics/', isNew: true },
