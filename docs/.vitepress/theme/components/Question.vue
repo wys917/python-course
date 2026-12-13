@@ -5,34 +5,25 @@ defineProps<{ questionId: string; title: string }>()
 
 <style>
 .question-body:has(> .question-tags) > p:first-child {
-  margin-top: 0;
   color: var(--ink);
-  font-size: clamp(16px, 1.5vw, 18px);
-  font-weight: 600;
-  line-height: 1.7;
+  font-weight: 500;
 }
 
 .question-body > .question-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 8px;
-  margin: 18px 0 0;
-}
-
-.question-tags + .answer {
-  margin-top: 12px;
+  gap: 6px;
+  margin: 14px 0 0;
 }
 
 .question-tags > .question-tag {
   max-width: 100%;
-  padding: 2px 9px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+  padding: 0 8px;
+  border-radius: 4px;
   background: var(--soft);
-  color: var(--text);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.5;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 24px;
   overflow-wrap: anywhere;
 }
 </style>

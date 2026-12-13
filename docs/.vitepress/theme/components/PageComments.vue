@@ -25,11 +25,11 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.page-comments { margin: 36px 0; padding-top: 24px; border-top: 1px solid var(--line); }
+.page-comments { margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; }
 .page-comments h2 { margin: 0; color: var(--ink); font-size: 20px; }
-.page-comments p { line-height: 1.7; }
+.page-comments p { margin: 8px 0 16px; color: var(--muted); line-height: 1.7; }
 .page-comments button { border: 0; }
-.comments-hint { display: inline-block; margin: 8px 0; font-size: 13px; }
+.comments-hint { display: inline-block; margin: 8px 0; color: var(--muted); font-size: 14px; }
 button + .comments-hint { margin-inline-start: 10px; }
 .comments-hint a { text-decoration: underline; }
 .comments-link { display: block; }

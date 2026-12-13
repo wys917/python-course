@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem('update-notice-seen', '2026-11-26-homework04-past-exams')
+    localStorage.setItem('update-notice-seen', '2026-12-13-quiz03')
   })
   await page.goto('/', { waitUntil: 'networkidle' })
 })
@@ -10,7 +10,7 @@ test('homepage, local navigation, color mode persistence and 404', async ({ page
   page.on('pageerror', e => errors.push(e.message))
   await page.goto('/', { waitUntil: 'networkidle' })
   await expect(page.locator('h1')).toContainText('Python')
-  await expect(page.locator('.module-card')).toHaveCount(4)
+  await expect(page.locator('.home-section h2')).toHaveText(['最近更新', '课程安排'])
   await page.screenshot({ path: 'test-results/home-desktop.png', fullPage: true })
   await page.getByRole('button', { name: '切换深色模式' }).click()
   await expect(page.locator('html')).toHaveClass(/dark/)
@@ -77,10 +77,10 @@ test('comments load on request with separate threads and stay off closed topics'
   expect(threads).toEqual([])
   await load.click()
   await expect.poll(() => threads.slice()).toEqual(['assignments/homework-01.md'])
-  await page.locator('.desktop-nav').getByRole('link', { name: 'Final Review' }).click()
+  await page.locator('.desktop-nav').getByRole('link', { name: '期末复习' }).click()
   await load.click()
   await expect.poll(() => threads.slice()).toEqual(['assignments/homework-01.md', 'final-review/index.md'])
-  await page.locator('.desktop-nav').getByRole('link', { name: 'Topics' }).click()
+  await page.locator('.desktop-nav').getByRole('link', { name: '知识点' }).click()
   await expect(page.locator('#comments')).toHaveCount(0)
 })
 
@@ -90,7 +90,7 @@ test('mobile navigation, question contents and layout fit viewport', async ({ pa
   await page.screenshot({ path: 'test-results/home-mobile.png', fullPage: true })
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
   await page.getByRole('button', { name: '切换导航菜单' }).click()
-  await page.locator('.mobile-nav').getByRole('link', { name: 'Quizzes' }).click()
+  await page.locator('.mobile-nav').getByRole('link', { name: '课堂小测' }).click()
   await expect(page.locator('.page-heading h1')).toContainText('课堂小测')
   await page.locator('.resource-card[href="/quizzes/quiz-02.html"]').click()
   await expect(page.locator('.question-card')).toHaveCount(41)
@@ -102,10 +102,10 @@ test('mobile navigation, question contents and layout fit viewport', async ({ pa
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
 })
 
-test('collections and local images render while chapter links show only the closure notice', async ({ page }) => {
+test('collections, local images and all topic chapters render', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', e => errors.push(e.message))
-  for (const [url, count] of [['/assignments/homework-01.html',31],['/assignments/homework-02.html',63],['/assignments/homework-03.html',63],['/assignments/homework-04.html',48],['/quizzes/quiz-01.html',42]] as const) {
+  for (const [url, count] of [['/assignments/homework-01.html',31],['/assignments/homework-02.html',63],['/assignments/homework-03.html',63],['/assignments/homework-04.html',48],['/quizzes/quiz-01.html',42],['/quizzes/quiz-03.html',50]] as const) {
     await page.goto(url, { waitUntil: 'networkidle' })
     await expect(page.locator('.question-card')).toHaveCount(count)
     await expect(page.locator('.answer-toggle[aria-expanded="false"]')).toHaveCount(count)
@@ -117,8 +117,9 @@ test('collections and local images render while chapter links show only the clos
   }
   for (let chapter = 1; chapter <= 8; chapter++) {
     await page.goto(`/topics/chapter-0${chapter}.html`, { waitUntil: 'networkidle' })
-    await expect(page.locator('.page-heading')).toContainText('本模块暂未开放')
-    await expect(page.locator('.vp-doc')).toHaveText('你仍可前往课后作业或课堂小测进行练习。')
+    await expect(page.locator('.page-heading h1')).toContainText(`第${chapter}章`)
+    await expect(page.locator('.vp-doc h2').last()).toHaveText(/本章小结/)
+    await expect(page.locator('.topic-sidebar .topic-anchor').first()).toBeVisible()
   }
   await page.setViewportSize({width:390,height:844})
   for (const url of ['/', '/topics/chapter-03.html','/assignments/homework-02.html']) {
@@ -126,7 +127,17 @@ test('collections and local images render while chapter links show only the clos
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
   }
   await page.goto('/topics/', { waitUntil: 'networkidle' })
-  await expect(page.locator('.page-heading')).toContainText('本模块暂未开放')
+  await expect(page.locator('.resource-card')).toHaveCount(9)
+  await page.goto('/topics/overview.html', { waitUntil: 'networkidle' })
+  await expect(page.locator('.vp-doc h2')).toHaveCount(8)
+  const more = page.locator('.brief-more a')
+  expect(await more.count()).toBeGreaterThan(40)
+  for (const href of await more.evaluateAll(es => es.map(e => (e as HTMLAnchorElement).getAttribute('href') || ''))) {
+    const [file, hash] = href.split('#')
+    if (!hash) continue
+    await page.goto(`/topics/${file.replace('./', '')}`, { waitUntil: 'domcontentloaded' })
+    await expect(page.locator(`[id="${decodeURIComponent(hash)}"]`)).toHaveCount(1)
+  }
   expect(errors).toEqual([])
 })
 
@@ -146,4 +157,57 @@ test('update notice shows on first visit and can be reopened with the bell', asy
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await context.close()
+})
+
+test('practice: objective questions are generated, graded and explained', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', e => errors.push(e.message))
+  await page.goto('/practice/', { waitUntil: 'networkidle' })
+  for (const input of await page.locator('.count-item input').all()) await input.fill('0')
+  await page.locator('.count-item').filter({ hasText: '判断题' }).locator('input').fill('3')
+  await page.locator('.count-item').filter({ hasText: '单选题' }).locator('input').fill('3')
+  await page.locator('.count-item').filter({ hasText: '填空题' }).locator('input').fill('2')
+  await page.getByRole('button', { name: /生成试卷/ }).click()
+  await expect(page.locator('.practice-question')).toHaveCount(8)
+  // 判断题全部选“正确”，其余留空
+  for (const card of await page.locator('.practice-question').filter({ has: page.locator('.opt-list') }).all()) {
+    await card.locator('.opt').first().click()
+  }
+  await page.getByRole('button', { name: '交卷并判分' }).click()
+  await expect(page.locator('.score-number')).toBeVisible()
+  await expect(page.locator('.practice-question .q-score')).toHaveCount(8)
+  await expect(page.locator('.practice-question.wrong').filter({ has: page.locator('.blank-list') })).toHaveCount(2)
+  await page.locator('.ref-answer summary').first().click()
+  await expect(page.locator('.ref-answer .vp-doc').first()).not.toBeEmpty()
+  expect(errors).toEqual([])
+})
+
+test('practice: programming answers run in the browser and are judged by samples', async ({ page }) => {
+  test.setTimeout(180_000)
+  await page.goto('/practice/', { waitUntil: 'networkidle' })
+  for (const input of await page.locator('.count-item input').all()) await input.fill('0')
+  for (const n of [2, 3, 4, 5]) await page.getByText(`第 ${n} 章`, { exact: true }).click()
+  await page.getByText('第 6 章及期末真题').click()
+  await page.locator('.count-item').filter({ hasText: '编程题' }).locator('input').fill('4')
+  await page.addInitScript(() => { Math.random = () => 0.999999 })
+  await page.reload({ waitUntil: 'networkidle' })
+  for (const input of await page.locator('.count-item input').all()) await input.fill('0')
+  for (const n of [2, 3, 4, 5]) await page.getByText(`第 ${n} 章`, { exact: true }).click()
+  await page.getByText('第 6 章及期末真题').click()
+  await page.locator('.count-item').filter({ hasText: '编程题' }).locator('input').fill('4')
+  await page.getByRole('button', { name: /生成试卷/ }).click()
+  await expect(page.locator('.practice-question')).toHaveCount(4)
+  await expect(page.locator('.practice-question').first()).toContainText('求它们的和')
+  await expect(page.locator('.py-status.ready')).toBeVisible({ timeout: 120_000 })
+  const boxes = page.locator('.code-answer textarea')
+  await boxes.nth(0).fill('a = int(input())\nb = int(input())\nprint(a + b)\n')
+  await boxes.nth(1).fill('print(1/0)\n')
+  await boxes.nth(2).fill('while True:\n    pass\n')
+  await page.getByRole('button', { name: '交卷并判分' }).click()
+  await expect(page.locator('.score-number')).toBeVisible({ timeout: 120_000 })
+  const cards = page.locator('.practice-question')
+  await expect(cards.nth(0).locator('.q-score')).toHaveText('10/10 分')
+  await expect(cards.nth(1).locator('.case-io.error')).toContainText('ZeroDivisionError')
+  await expect(cards.nth(2).locator('.case-io.error')).toContainText('超过 5 秒')
+  await expect(cards.nth(3)).toContainText('没有作答')
 })
