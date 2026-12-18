@@ -277,6 +277,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* Group headings inside quizzes and assignments */
 .vp-doc .quiz-group { margin: 48px 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 22px; scroll-margin-top: calc(var(--header-h) + 20px); }
 .vp-doc .quiz-group > span { display: none; }
+.vp-doc .quiz-group .exam-priority {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 6px;
+  padding: 3px 9px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
 .vp-doc .editor-note + .quiz-group, .vp-doc > div > .quiz-group:first-child { margin-top: 8px; }
 
 /* Question card */
@@ -295,6 +307,22 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .vp-doc .question-anchor { color: var(--ink); text-decoration: none; }
 .vp-doc .question-anchor:hover { color: var(--green); }
 .question-body { padding: 16px 20px 20px; }
+.question-body > .exam-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.question-body > .exam-source span { flex: 1 1 17em; }
+.question-body > .exam-source a {
+  margin-left: auto;
+  white-space: nowrap;
+  font-weight: 600;
+}
 .question-body p { margin: 12px 0; }
 .question-body > p:first-child { margin-top: 0; }
 .vp-doc .question-body h4 { margin: 20px 0 8px; color: var(--ink); font-size: 15px; font-weight: 600; }

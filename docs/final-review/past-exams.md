@@ -8,14 +8,26 @@ questionGroups:
   - [2025-26 秋冬 第二场, autumn-2526-2, 3]
   - [2025-26 秋冬 第三场, autumn-2526-3, 3]
   - [2024-25 秋冬 第三场, autumn-2425-3, 2]
+  - [2024-25 秋冬 第一题变式, variants-2425, 2]
+  - [2024-25 秋冬 同类练习, stairs-2425, 1]
   - [2024 秋冬 第三场, autumn-24-3, 2]
+  - [2024 年 6 月 第四场, fourth-24, 2]
   - [2022 春夏, spring-22, 1]
+  - [2021 年 7 月 8 日下午, july-21, 1]
+  - [2019-20 同类练习, related-1920, 1]
+  - [2017 年 6 月 机考回忆, june-17, 6]
   - [样题, sample, 2]
 ---
 
 <div class="editor-note">
 
-本页收录往届期末上机编程题，共 **16 题**。大部分题目来自考后回忆，题干和样例可能与原卷略有出入，标注“回忆版”的题目尤其如此。参考代码都是自己写的，并用题目给出的样例（或自己构造的样例）逐条跑通。
+本页共 **29 题**。做题前可以先看标题里的来源标注，判断题面与原卷的关系。
+
+- **回忆版**　考生回忆了较完整的考题，个别细节或样例可能与原卷有出入。
+- **回忆改编**　考生只记得考题大意，本站据此补写了输入输出、数据范围或样例。
+- **同类练习**　考生推荐了与考题相似的练习，未提供完整原题。可用来练习相同的解题思路，不能据此认定考试出过这道题。
+
+练习时以本页题面为准。点击题目旁的「CC98 原帖」可查看考生当时的描述。
 
 </div>
 
@@ -795,6 +807,250 @@ print('yes' if ok else 'no')
 
 ::::
 
+<h2 id="variants-2425" class="quiz-group">2024-25 秋冬 第一题变式<span>2 QUESTIONS</span></h2>
+
+:::: question variants-2425-1 | 过滤 5 的倍数后求和（回忆改编）
+
+<div class="exam-source"><span>据主楼附件第 2 页转述，补定输入格式和空集规则。</span><a href="https://www.cc98.org/topic/6052399" target="_blank" rel="noopener noreferrer">CC98 原帖 ↗</a></div>
+
+给定一组整数，删除其中所有能被 5 整除的元素，求剩余元素的和。重复出现的数按出现次数计算。0 和负的 5 的倍数也要删除。
+
+#### 输入格式
+
+一行给出 1 至 10⁵ 个整数，相邻整数以空格分隔。每个整数的绝对值不超过 10⁹。输入不含表示元素个数的前缀。
+
+#### 输出格式
+
+输出一个整数，表示剩余元素的总和。如果所有元素都被删除，输出 `0`。
+
+#### 输入样例 1
+
+```text
+5 2 -10 0 8 -1
+```
+
+#### 输出样例 1
+
+```text
+9
+```
+
+#### 输入样例 2
+
+```text
+0 15 -5
+```
+
+#### 输出样例 2
+
+```text
+0
+```
+
+#### 输入样例 3
+
+```text
+-6 5 -6 10 1
+```
+
+#### 输出样例 3
+
+```text
+-11
+```
+
+**样例 3 说明**　去掉 5 和 10，两个 −6 都要保留，因此结果为 −6 − 6 + 1 = −11。
+
+<div class="question-tags"><span class="question-tag">筛选</span><span class="question-tag">取余</span><span class="question-tag">累加</span></div>
+
+::: answer
+
+<div class="answer-section-label">参考答案 <span>ANSWER</span></div>
+
+```python
+total = 0
+for x in map(int, input().split()):
+    if x % 5 != 0:
+        total += x
+print(total)
+```
+
+<div class="explanation">
+
+<div class="section-label">解析 <span>EXPLANATION</span></div>
+
+逐个判断余数，只把余数非零的数加入总和。第一组留下 2、8 和 −1，和为 9。零和负的 5 的倍数也会被过滤。直接累加可以避免边遍历边删除导致漏项。
+
+</div>
+
+:::
+
+::::
+
+:::: question variants-2425-2 | 奇数平方根求和（回忆改编）
+
+<div class="exam-source"><span>据回帖补定首项、项数和输入范围。</span><a href="https://www.cc98.org/topic/6052399/1#3" target="_blank" rel="noopener noreferrer">CC98 原帖 · 3 楼 ↗</a></div>
+
+从 1 开始依次取前 n 个正奇数，分别开平方后相加。请计算 S = √1 + √3 + √5 + … + √(2n−1)。这里 n 表示项数，最后一项的被开方数为 2n−1。
+
+#### 输入格式
+
+一行给出一个正整数 n（1 ≤ n ≤ 100000）。
+
+#### 输出格式
+
+输出一行，给出 S 的值，四舍五入保留两位小数。中间各项不单独舍入，末尾的 0 也要输出。
+
+#### 输入样例 1
+
+```text
+3
+```
+
+#### 输出样例 1
+
+```text
+4.97
+```
+
+#### 输入样例 2
+
+```text
+1
+```
+
+#### 输出样例 2
+
+```text
+1.00
+```
+
+#### 输入样例 3
+
+```text
+4
+```
+
+#### 输出样例 3
+
+```text
+7.61
+```
+
+**样例 3 说明**　四项相加约为 7.61387。若先把每一项保留两位小数，再求和，会误得 7.62。
+
+<div class="question-tags"><span class="question-tag">数列</span><span class="question-tag">累加</span><span class="question-tag">格式化输出</span></div>
+
+::: answer
+
+<div class="answer-section-label">参考答案 <span>ANSWER</span></div>
+
+```python
+from math import sqrt
+
+n = int(input())
+total = 0
+for k in range(1, 2 * n, 2):
+    total += sqrt(k)
+print(f'{total:.2f}')
+```
+
+<div class="explanation">
+
+<div class="section-label">解析 <span>EXPLANATION</span></div>
+
+步长为 2，从 1 走到 2n−1，恰好 n 项。n 为 3 时，三项约为 1、1.73205、2.23607。先分别开平方，再相加，最后统一保留两位小数。
+
+</div>
+
+:::
+
+::::
+
+<h2 id="stairs-2425" class="quiz-group">2024-25 秋冬 同类练习<span>1 QUESTION</span></h2>
+
+:::: question stairs-2425-1 | 爬楼梯（同类练习）
+
+<div class="exam-source"><span>发帖人把力扣「爬楼梯」称为当次实验考的母题，但没有给出考场题面。这里沿用力扣第 70 题的规则，改用标准输入输出。</span><a href="https://www.cc98.org/topic/6088800" target="_blank" rel="noopener noreferrer">CC98 原帖 ↗</a></div>
+
+从楼梯底部的第 0 级出发，每一步只能向上走 1 级或 2 级。要恰好到达第 n 级，有多少种不同的走法？只要步长序列不同，就算作不同走法。例如先走 1 级再走 2 级，与先走 2 级再走 1 级分别计数。
+
+[查看力扣第 70 题](https://leetcode.cn/problems/climbing-stairs/)
+
+#### 输入格式
+
+一行给出一个正整数 n（1 ≤ n ≤ 45），表示楼梯总级数。
+
+#### 输出格式
+
+输出一个整数，表示恰好到达第 n 级的走法总数，无需列出每种走法。
+
+#### 输入样例 1
+
+```text
+2
+```
+
+#### 输出样例 1
+
+```text
+2
+```
+
+#### 输入样例 2
+
+```text
+3
+```
+
+#### 输出样例 2
+
+```text
+3
+```
+
+#### 输入样例 3
+
+```text
+4
+```
+
+#### 输出样例 3
+
+```text
+5
+```
+
+**样例 3 说明**　五种走法分别为 `1+1+1+1`、`1+1+2`、`1+2+1`、`2+1+1` 和 `2+2`。
+
+<div class="question-tags"><span class="question-tag">递推</span><span class="question-tag">分类讨论</span></div>
+
+::: answer
+
+<div class="answer-section-label">参考答案 <span>ANSWER</span></div>
+
+```python
+n = int(input())
+a, b = 1, 1
+for i in range(2, n + 1):
+    a, b = b, a + b
+print(b)
+```
+
+<div class="explanation">
+
+<div class="section-label">解析 <span>EXPLANATION</span></div>
+
+把走法按最后一步分成两类。走 1 级的来自第 n−1 级，走 2 级的来自第 n−2 级，两类没有重叠。到第 0 级只有一种做法（原地不动），到第 1 级也只有一种。每轮同时更新这两个计数。
+
+走 3 级时可以走 1+1+1、1+2、2+1，共 3 种。若把后两种合并，就漏掉了步长顺序的区别。
+
+</div>
+
+:::
+
+::::
+
 <h2 id="autumn-24-3" class="quiz-group">2024 秋冬 第三场<span>2 QUESTIONS</span></h2>
 
 :::: question autumn-24-3-1 | 2024 秋冬第三场 第1题 统计字符（回忆版）
@@ -931,6 +1187,193 @@ for i in range(1, n - 1):
 
 ::::
 
+<h2 id="fourth-24" class="quiz-group">2024 年 6 月 第四场<span>2 QUESTIONS</span></h2>
+
+:::: question fourth-24-1 | 矩阵中的凹点（回忆改编）
+
+<div class="exam-source"><span>据回帖补定矩阵尺寸、相等时的处理和输出方式。</span><a href="https://www.cc98.org/topic/5904068/1#2" target="_blank" rel="noopener noreferrer">CC98 原帖 · 2 楼 ↗</a></div>
+
+在一个 n 行 n 列的整数方阵中，若一个元素比它上、下、左、右和四个对角方向的八个相邻元素都小，就称它为一个凹点。请统计矩阵中凹点的总数。
+
+只考虑有完整八个邻居的位置。边界元素不能成为凹点，但要参与比较。只要有一个邻居与中心相等，该中心就不算凹点。
+
+#### 输入格式
+
+第一行给出正整数 n（1 ≤ n ≤ 500）。接下来 n 行，每行给出 n 个以空格分隔的整数，每个整数的绝对值不超过 10⁹。
+
+#### 输出格式
+
+输出一个整数，表示所有凹点的个数。没有凹点时输出 `0`。
+
+#### 输入样例 1
+
+```text
+5
+9 9 9 9 9
+9 1 8 2 9
+9 9 9 9 9
+9 9 9 9 9
+9 9 9 9 9
+```
+
+#### 输出样例 1
+
+```text
+2
+```
+
+#### 输入样例 2
+
+```text
+3
+1 2 3
+4 1 6
+7 8 9
+```
+
+#### 输出样例 2
+
+```text
+0
+```
+
+#### 输入样例 3
+
+```text
+2
+-9 4
+1 3
+```
+
+#### 输出样例 3
+
+```text
+0
+```
+
+**样例 3 说明**　左上角的 −9 虽然是最小值，但它没有完整的八个邻居。这个矩阵没有可选的中心。
+
+<div class="question-tags"><span class="question-tag">二维列表</span><span class="question-tag">邻域比较</span></div>
+
+::: answer
+
+<div class="answer-section-label">参考答案 <span>ANSWER</span></div>
+
+```python
+n = int(input())
+a = [list(map(int, input().split())) for _ in range(n)]
+count = 0
+for i in range(1, n - 1):
+    for j in range(1, n - 1):
+        if all(a[i][j] < a[r][c]
+               for r in range(i - 1, i + 2)
+               for c in range(j - 1, j + 2)
+               if (r, c) != (i, j)):
+            count += 1
+print(count)
+```
+
+<div class="explanation">
+
+<div class="section-label">解析 <span>EXPLANATION</span></div>
+
+中心只能落在内圈，行列下标均从 1 到 n−2。遍历周围的 3×3 方块时要跳过中心，否则会拿它和自己比较。第二组左上角也是 1，中心与它相等，因此不计入。n 小于 3 时没有合法中心。
+
+</div>
+
+:::
+
+::::
+
+:::: question fourth-24-2 | 按性别统计平均身高（回忆改编）
+
+<div class="exam-source"><span>据回帖补定记录格式、舍入方式和无人时的输出。</span><a href="https://www.cc98.org/topic/5904068/1#2" target="_blank" rel="noopener noreferrer">CC98 原帖 · 2 楼 ↗</a></div>
+
+体测系统将全班学生的身高记录保存在一行字符串中。每条记录由性别标记、英文冒号和身高组成，例如 `M:175` 表示男生身高 175 厘米，`F:162.5` 表示女生身高 162.5 厘米。请分别计算两组学生的平均身高。每条记录代表一名学生，相同记录也分别计入。
+
+#### 输入格式
+
+一行给出 1 至 10000 条记录，记录之间以空格分隔。标记只能是大写 `M` 或 `F`，身高在 1 至 250 厘米之间，最多有一位小数。记录内部没有空格，可能只出现一个组。
+
+#### 输出格式
+
+一行输出两个结果，先男生、后女生，以一个空格分隔。平均值按十进制四舍五入保留一位小数，不输出单位。某组无人时，该组输出 `NONE`。
+
+#### 输入样例 1
+
+```text
+M:175 F:162.5 M:180 F:165.5
+```
+
+#### 输出样例 1
+
+```text
+177.5 164.0
+```
+
+#### 输入样例 2
+
+```text
+F:160
+```
+
+#### 输出样例 2
+
+```text
+NONE 160.0
+```
+
+#### 输入样例 3
+
+```text
+F:161 M:170 M:170.1 F:160
+```
+
+#### 输出样例 3
+
+```text
+170.1 160.5
+```
+
+**样例 3 说明**　男生平均身高 170.05 厘米，四舍五入为 170.1。虽然第一条是女生记录，输出仍先写男生结果。
+
+<div class="question-tags"><span class="question-tag">字符串拆分</span><span class="question-tag">字典</span><span class="question-tag">分组统计</span></div>
+
+::: answer
+
+<div class="answer-section-label">参考答案 <span>ANSWER</span></div>
+
+```python
+from decimal import Decimal, ROUND_HALF_UP
+
+groups = {'M': [], 'F': []}
+for item in input().split():
+    sex, height = item.split(':')
+    groups[sex].append(Decimal(height))
+
+result = []
+for sex in ('M', 'F'):
+    heights = groups[sex]
+    if heights:
+        mean = sum(heights) / len(heights)
+        result.append(str(mean.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)))
+    else:
+        result.append('NONE')
+print(*result)
+```
+
+<div class="explanation">
+
+<div class="section-label">解析 <span>EXPLANATION</span></div>
+
+先按空白拆出记录，再按冒号拆出组别和数值。每组的总身高除以本组人数。显式指定 M、F 的输出顺序，即使第一条记录来自女生也不会颠倒。空列表单独处理，避免除以零。直接从字符串构造 `Decimal`，再用 `ROUND_HALF_UP` 舍入，可以让 170.05 按题意得到 170.1。
+
+</div>
+
+:::
+
+::::
+
 <h2 id="spring-22" class="quiz-group">2022 春夏<span>1 QUESTIONS</span></h2>
 
 :::: question spring-22-1 | 2022 春夏 沙漏图形（回忆版）
@@ -1029,7 +1472,690 @@ print('\n'.join(rows))
 
 ::::
 
-<h2 id="sample" class="quiz-group">样题<span>2 QUESTIONS</span></h2>
+<h2 id="july-21" class="quiz-group">2021 年 7 月 8 日下午<span>1 QUESTION</span></h2>
+
+:::: question july-21-1 | 顺时针螺旋矩阵（回忆版）
+
+<div class="exam-source"><span>方向和第 1 组数值来自主楼截图，补定范围与分隔格式。</span><a href="https://www.cc98.org/topic/5117823" target="_blank" rel="noopener noreferrer">CC98 原帖 ↗</a></div>
+
+将 1 到 n² 的整数依次填入一个 n 阶方阵，每个数使用一次。先把 1 放在左上角，初始方向向右。每次沿当前方向前进一格；如果下一格越界或已经填过，就顺时针转 90° 后再前进。按右、下、左、上的顺序循环，直到方阵填满。
+
+#### 输入格式
+
+一行给出一个正整数 n（1 ≤ n ≤ 100），表示方阵的阶数。
+
+#### 输出格式
+
+从上到下输出 n 行，每行从左到右输出 n 个整数，相邻整数之间恰好一个空格。行首、行末不留空格，无需对齐列宽。
+
+#### 输入样例 1
+
+```text
+4
+```
+
+#### 输出样例 1
+
+```text
+1 2 3 4
+12 13 14 5
+11 16 15 6
+10 9 8 7
+```
+
+#### 输入样例 2
+
+```text
+3
+```
+
+#### 输出样例 2
+
+```text
+1 2 3
+8 9 4
+7 6 5
+```
+
+#### 输入样例 3
+
+```text
+1
+```
+
+#### 输出样例 3
+
+```text
+1
+```
+
+**样例 3 说明**　只有一个位置，填入 1 后立即结束。
+
+<div class="question-tags"><span class="question-tag">二维列表</span><span class="question-tag">方向模拟</span></div>
+
+::: answer
+
+<div class="answer-section-label">参考答案 <span>ANSWER</span></div>
+
+```python
+n = int(input())
+a = [[0] * n for _ in range(n)]
+i = j = 0
+di, dj = 0, 1
+for value in range(1, n * n + 1):
+    a[i][j] = value
+    if value == n * n:
+        break
+    r, c = i + di, j + dj
+    if not (0 <= r < n and 0 <= c < n) or a[r][c] != 0:
+        di, dj = dj, -di
+    i, j = i + di, j + dj
+for row in a:
+    print(*row)
+```
+
+<div class="explanation">
+
+<div class="section-label">解析 <span>EXPLANATION</span></div>
+
+方向用行列增量表示。向右是 `(0, 1)`，按 `(dj, -di)` 更新后依次变成下、左、上、右。前方越界或已有数字时转一次弯。
+
+**易错点**　用列表推导式给每行单独分配列表。写成 `[[0] * n] * n` 会让所有行指向同一个列表，改一个格子就会改动整列。与本页的逆时针样题对照时，先看数字 2 在 1 的右边还是下边。
+
+</div>
+
+:::
+
+::::
+
+<h2 id="related-1920" class="quiz-group">2019-20 同类练习<span>1 QUESTION</span></h2>
+
+:::: question related-1920-1 | 整数的分类处理（同类练习）
+
+<div class="exam-source"><span>发帖人只记得第三题是整数分类，附图展示的是一道相似练习。这里按图中规则出题并补写样例，无法确认原卷也按除以 3 的余数分组。</span><a href="https://www.cc98.org/topic/5023523" target="_blank" rel="noopener noreferrer">CC98 原帖 ↗</a></div>
+
+给定 N 个正整数，按除以 3 的余数将它们分为三组。请依次求出以下三个结果，重复元素分别计入。
+
+- 余数为 0 的一组，求最大值。
+- 余数为 1 的一组，统计元素个数。
+- 余数为 2 的一组，求算术平均值。
+
+同帖另一道练习见[求矩阵鞍点的个数](/assignments/homework-05.html#programming-9)。
+
+#### 输入格式
+
+第一行给出整数 N（1 ≤ N ≤ 100000）。第二行给出 N 个以空格分隔的正整数，每个数均不超过 100。
+
+#### 输出格式
+
+一行按上述顺序输出三个结果，之间用一个空格分隔。前两项为整数，第三项四舍五入保留一位小数。任何一组为空都在对应位置输出 `NONE`，包括统计个数的组。
+
+#### 输入样例 1
+
+```text
+7
+3 4 5 8 9 10 11
+```
+
+#### 输出样例 1
+
+```text
+9 2 8.0
+```
+
+#### 输入样例 2
+
+```text
+2
+3 6
+```
+
+#### 输出样例 2
+
+```text
+6 NONE NONE
+```
+
+#### 输入样例 3
+
+```text
+5
+1 1 4 5 8
+```
+
+#### 输出样例 3
+
+```text
+NONE 3 6.5
+```
+
+**样例 3 说明**　没有 3 的倍数，第一项输出 NONE。余数为 1 的两个 1 和一个 4 共计三个，余数为 2 的两个数的平均值为 (5 + 8) ÷ 2 = 6.5。
+
+<div class="question-tags"><span class="question-tag">取余</span><span class="question-tag">分类统计</span></div>
+
+::: answer
+
+<div class="answer-section-label">参考答案 <span>ANSWER</span></div>
+
+```python
+from decimal import Decimal, ROUND_HALF_UP
+
+n = int(input())
+groups = [[], [], []]
+for x in map(int, input().split()):
+    groups[x % 3].append(x)
+a, b, c = groups
+average = 'NONE'
+if c:
+    mean = Decimal(sum(c)) / len(c)
+    average = mean.quantize(Decimal('0.1'), rounding=ROUND_HALF_UP)
+print(max(a) if a else 'NONE', len(b) if b else 'NONE', average)
+```
+
+<div class="explanation">
+
+<div class="section-label">解析 <span>EXPLANATION</span></div>
+
+第一组中，3 和 9 取最大值得 9，4 和 10 共两个数，5、8、11 的平均值为 8.0。三类分别检查是否为空，避免对空列表取最大值或求平均。这里按题图的缺项规则，第二组没有余数为 1 的数时也输出 `NONE`。
+
+</div>
+
+:::
+
+::::
+
+<h2 id="june-17" class="quiz-group">2017 年 6 月 机考回忆<span>6 QUESTIONS</span></h2>
+
+[2017 年 6 月的机考汇总帖](https://www.cc98.org/topic/4708789) 列出四个题位的九种题型，未注明是否为期末考。以下六题据题意改编，输入输出格式和部分样例自拟。同一题号下的不同版本来自不同考生。
+
+另三种题型可直接练习已有作业：
+
+- 第 2 题另一版 · [最大公约数和最小公倍数](/assignments/homework-04.html#programming-6)
+- 第 4 题另一版 · 列表或元组的数字元素求和（第 6 章 7-4）
+- 第 4 题另一版 · 按层数加权求和（第 6 章 7-5）
+
+:::: question june-17-1 | 2017 机考 第1题 区间整数求和（回忆改编）
+
+<div class="exam-source"><span>据机考汇总帖补定闭区间和取值范围。</span><a href="https://www.cc98.org/topic/4708789" target="_blank" rel="noopener noreferrer">CC98 原帖 ↗</a></div>
+
+给定整数 m 和 n，求从 m 到 n 的所有整数的和。两个端点都计入。若 m 与 n 相等，区间内只有这一个整数。
+
+#### 输入格式
+
+一行输入两个用空格分隔的整数 m 和 n，满足 −100000 ≤ m ≤ n ≤ 100000。
+
+#### 输出格式
+
+一行输出一个整数，表示 m + (m + 1) + … + n 的值。
+
+#### 输入样例 1
+
+```text
+3 7
+```
+
+#### 输出样例 1
+
+```text
+25
+```
+
+#### 输入样例 2
+
+```text
+-3 1
+```
+
+#### 输出样例 2
+
+```text
+-5
+```
+
+#### 输入样例 3
+
+```text
+-4 -4
+```
+
+#### 输出样例 3
+
+```text
+-4
+```
+
+**样例 3 说明**　左右端点相同，−4 只计入一次。
+
+<div class="question-tags"><span class="question-tag">区间</span><span class="question-tag">累加</span></div>
+
+::: answer
+
+<div class="answer-section-label">参考答案 <span>ANSWER</span></div>
+
+```python
+m, n = map(int, input().split())
+total = 0
+for x in range(m, n + 1):
+    total += x
+print(total)
+```
+
+<div class="explanation">
+
+<div class="section-label">解析 <span>EXPLANATION</span></div>
+
+`range` 的右端不包含在内，因此上界写成 `n + 1`。第二组从 −3 加到 1，依次得到 −3、−5、−6、−6、−5。两端相等时只加一次。
+
+</div>
+
+:::
+
+::::
+
+:::: question june-17-2 | 2017 机考 第2题 统计元音字母（回忆改编）
+
+<div class="exam-source"><span>据机考汇总帖补定字符范围与大小写规则。</span><a href="https://www.cc98.org/topic/4708789" target="_blank" rel="noopener noreferrer">CC98 原帖 ↗</a></div>
+
+统计一行文本中英文元音字母出现的总次数。元音包括 `a`、`e`、`i`、`o`、`u` 及其大写形式。相同字母出现多次就计数多次。字母 y、空格、数字和标点都不计入。
+
+#### 输入格式
+
+输入一行长度为 0 至 100000 的文本，由可打印的 ASCII 字符组成。行内可能有空格，空行也是合法输入。
+
+#### 输出格式
+
+一行输出元音字母的总个数。没有元音时输出 `0`。
+
+#### 输入样例 1
+
+```text
+Hello, CC98!
+```
+
+#### 输出样例 1
+
+```text
+2
+```
+
+#### 输入样例 2
+
+```text
+Aa ee I!
+```
+
+#### 输出样例 2
+
+```text
+5
+```
+
+#### 输入样例 3
+
+```text
+Rhythm 123!
+```
+
+#### 输出样例 3
+
+```text
+0
+```
+
+**样例 3 说明**　y 不属于这道题规定的五个元音。
+
+<div class="question-tags"><span class="question-tag">字符串</span><span class="question-tag">成员判断</span></div>
+
+::: answer
+
+<div class="answer-section-label">参考答案 <span>ANSWER</span></div>
+
+```python
+s = input()
+count = 0
+for ch in s:
+    if ch in 'aeiouAEIOU':
+        count += 1
+print(count)
+```
+
+<div class="explanation">
+
+<div class="section-label">解析 <span>EXPLANATION</span></div>
+
+每次读取一个字符，只有该字符出现在元音表中才计数。第二组的 A、a、e、e、I 各贡献一次。先把输入转成集合会丢掉重复字符。
+
+</div>
+
+:::
+
+::::
+
+:::: question june-17-3 | 2017 机考 第3题 A 对应数位乘积之和（回忆改编）
+
+<div class="exam-source"><span>据机考汇总帖的算例补定输入范围和对齐规则。</span><a href="https://www.cc98.org/topic/4708789" target="_blank" rel="noopener noreferrer">CC98 原帖 ↗</a></div>
+
+给定两个非负十进制整数，把它们的个位对齐，个位与个位相乘，十位与十位相乘，依此类推。较短的数在左边补零，直到位数相同。求所有对应位乘积的总和。
+
+#### 输入格式
+
+一行给出两个用空格分隔的非负整数，每个数有 1 至 10000 位。除数字 0 本身外，没有前导零。数字前没有正负号。
+
+#### 输出格式
+
+输出一个十进制整数，表示对应位乘积之和。
+
+#### 输入样例 1
+
+```text
+12 345
+```
+
+#### 输出样例 1
+
+```text
+14
+```
+
+#### 输入样例 2
+
+```text
+105 21
+```
+
+#### 输出样例 2
+
+```text
+5
+```
+
+#### 输入样例 3
+
+```text
+9876 34
+```
+
+#### 输出样例 3
+
+```text
+45
+```
+
+**样例 3 说明**　把第二个数补成 0034，个位乘积为 24，十位乘积为 21，其余两项都是 0。
+
+<div class="question-tags"><span class="question-tag">字符串</span><span class="question-tag">数位</span><span class="question-tag">逆序</span></div>
+
+::: answer
+
+<div class="answer-section-label">参考答案 <span>ANSWER</span></div>
+
+```python
+a, b = input().split()
+total = 0
+for x, y in zip(a[::-1], b[::-1]):
+    total += int(x) * int(y)
+print(total)
+```
+
+<div class="explanation">
+
+<div class="section-label">解析 <span>EXPLANATION</span></div>
+
+先逆序，再用 `zip` 从个位开始配对。较长一侧余下的高位都与 0 相乘，因此可以直接略过。第一组是 2×5 + 1×4 = 14。第二组的十位是 0，仍要占一个位置。
+
+</div>
+
+:::
+
+::::
+
+:::: question june-17-4 | 2017 机考 第3题 B 去掉两端极值后求和（回忆改编）
+
+<div class="exam-source"><span>据机考汇总帖补定重复极值的删除规则。</span><a href="https://www.cc98.org/topic/4708789" target="_blank" rel="noopener noreferrer">CC98 原帖 ↗</a></div>
+
+从一组整数中去掉最小的两个元素和最大的两个元素，求剩余元素之和。删除时按元素个数计算，即先从小到大排序，再删去开头两个和末尾两个元素。相同数值占据不同位置，共删除四个元素。
+
+#### 输入格式
+
+一行输入 5 至 100000 个用空格分隔的整数，每个整数的绝对值不超过 10⁹。输入不含表示元素个数的前缀。
+
+#### 输出格式
+
+输出一个整数，表示删除四个元素后的总和。
+
+#### 输入样例 1
+
+```text
+8 1 2 9 4 7 3
+```
+
+#### 输出样例 1
+
+```text
+14
+```
+
+#### 输入样例 2
+
+```text
+5 5 5 5 5
+```
+
+#### 输出样例 2
+
+```text
+5
+```
+
+#### 输入样例 3
+
+```text
+-2 9 -2 9 4 -2 9
+```
+
+#### 输出样例 3
+
+```text
+11
+```
+
+**样例 3 说明**　去掉两个 −2 和两个 9 后，还剩 −2、4、9。重复的极值不会被全部删掉。
+
+<div class="question-tags"><span class="question-tag">排序</span><span class="question-tag">切片</span></div>
+
+::: answer
+
+<div class="answer-section-label">参考答案 <span>ANSWER</span></div>
+
+```python
+a = sorted(map(int, input().split()))
+print(sum(a[2:-2]))
+```
+
+<div class="explanation">
+
+<div class="section-label">解析 <span>EXPLANATION</span></div>
+
+第一组排序后是 1、2、3、4、7、8、9，去掉前两个和后两个，剩下 3、4、7。切片的右端不取，所以 `-2` 所在的倒数第二项恰好被排除。即使所有数相等也只删四个元素。
+
+</div>
+
+:::
+
+::::
+
+:::: question june-17-5 | 2017 机考 第4题 A 按层递减计分（回忆改编）
+
+<div class="exam-source"><span>据机考汇总帖补定嵌套深度和空列表规则。</span><a href="https://www.cc98.org/topic/4708789" target="_blank" rel="noopener noreferrer">CC98 原帖 ↗</a></div>
+
+给定一个由整数和子列表组成的列表。最外层直接包含的整数每个记 10 分；每进入一层子列表，整数的分值就减少 1 分。也就是说，第 d 层每个整数记 11−d 分。整数本身的大小和正负不影响得分。子列表本身不计分，空列表贡献 0 分。请计算所有整数的总分。
+
+#### 输入格式
+
+输入一行合法的 Python 列表字面量，长度不超过 10000 个字符。只含列表和绝对值不超过 10⁹ 的十进制整数，元素间用逗号分隔，可有空格。最外层为第 1 层，嵌套深度不超过 20 层。
+
+#### 输出格式
+
+输出一个整数，表示总分。第 11 层整数得 0 分，更深层的分值继续递减，可以为负。
+
+#### 输入样例 1
+
+```text
+[1,[2,[3]],4]
+```
+
+#### 输出样例 1
+
+```text
+37
+```
+
+#### 输入样例 2
+
+```text
+[0,[],[-8,99]]
+```
+
+#### 输出样例 2
+
+```text
+28
+```
+
+#### 输入样例 3
+
+```text
+[[1,2],[],3,[4,[5]]]
+```
+
+#### 输出样例 3
+
+```text
+45
+```
+
+**样例 3 说明**　最外层的 3 得 10 分，第二层的 1、2、4 共得 27 分，第三层的 5 得 8 分。
+
+<div class="question-tags"><span class="question-tag">递归</span><span class="question-tag">嵌套列表</span></div>
+
+::: answer
+
+<div class="answer-section-label">参考答案 <span>ANSWER</span></div>
+
+```python
+from ast import literal_eval
+
+def score(items, points):
+    total = 0
+    for x in items:
+        if isinstance(x, list):
+            total += score(x, points - 1)
+        else:
+            total += points
+    return total
+
+print(score(literal_eval(input()), 10))
+```
+
+<div class="explanation">
+
+<div class="section-label">解析 <span>EXPLANATION</span></div>
+
+第一组最外层有 1 和 4，贡献 20 分。第二层的 2 得 9 分，第三层的 3 得 8 分，共 37 分。用函数参数传递分值，返回上一层后原分值自然保留。第二组中的 0 也算一个整数。
+
+</div>
+
+:::
+
+::::
+
+:::: question june-17-6 | 2017 机考 第4题 B 最长严格上升子序列（回忆改编）
+
+<div class="exam-source"><span>据机考汇总帖补定严格递增规则和数据规模。</span><a href="https://www.cc98.org/topic/4708789" target="_blank" rel="noopener noreferrer">CC98 原帖 ↗</a></div>
+
+给定一个整数序列，允许删除零个或多个元素，但保留的元素必须维持原有的先后顺序。若保留下来的每个元素都严格大于它的前一个元素，就得到一个严格上升子序列。求这样的子序列最多能包含多少个元素。
+
+选中的元素无需在原序列里相邻。相同数值不能同时出现在严格上升子序列中，且不能先对原序列排序。
+
+#### 输入格式
+
+一行输入 1 至 2000 个整数，以空格分隔。每个整数的绝对值不超过 10⁹。第一个数也是序列元素。
+
+#### 输出格式
+
+输出一个正整数，表示最长严格上升子序列的长度，不需要输出子序列本身。
+
+#### 输入样例 1
+
+```text
+6 5 7 2 8 1 9
+```
+
+#### 输出样例 1
+
+```text
+4
+```
+
+#### 输入样例 2
+
+```text
+3 3 2 2
+```
+
+#### 输出样例 2
+
+```text
+1
+```
+
+#### 输入样例 3
+
+```text
+1 4 2 3 0
+```
+
+#### 输出样例 3
+
+```text
+3
+```
+
+**样例 3 说明**　选取 1、2、3 可以得到长度为 3 的序列。最后一个数 0 无法接在它们后面，最优子序列可以提前结束。
+
+<div class="question-tags"><span class="question-tag">动态规划</span><span class="question-tag">列表</span></div>
+
+::: answer
+
+<div class="answer-section-label">参考答案 <span>ANSWER</span></div>
+
+```python
+a = list(map(int, input().split()))
+dp = [1] * len(a)
+for i in range(len(a)):
+    for j in range(i):
+        if a[j] < a[i]:
+            dp[i] = max(dp[i], dp[j] + 1)
+print(max(dp))
+```
+
+<div class="explanation">
+
+<div class="section-label">解析 <span>EXPLANATION</span></div>
+
+`dp[i]` 表示必须以第 i 个元素结尾的最长长度。每个数单独都能组成长度为 1 的序列。考察它左侧所有更小的数，尝试接在它们后面。
+
+第一组的长度依次为 1、1、2、1、3、1、4，可以选 5、7、8、9。相等的数不能相接，所以第二组答案为 1。最终取整个列表的最大值，因为最优序列未必以最后一个数结尾。
+
+</div>
+
+:::
+
+::::
+
+<h2 id="sample" class="quiz-group">样题 <small class="exam-priority">往年真题 · 重点练习</small><span>2 QUESTIONS</span></h2>
+
+据 [CC98 原帖第 4 楼](https://www.cc98.org/topic/5614264/1#4)，这两道样题来自往年考试，具体年份未注明。
 
 :::: question sample-1 | 样题 7-1 求平方与倒数序列的近似和
 

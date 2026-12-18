@@ -27,7 +27,7 @@ const updates = [
   { title: '第三次上机小测', description: '集合、字典与函数，附参考答案与解析。', count: '50 题', href: '/quizzes/quiz-03.html', isNew: true },
   { title: '自动组题', description: '按章节和题型随机组卷，交卷后自动判分，编程题按样例运行判分。', count: '新功能', href: '/practice/', isNew: true },
   { title: '课程知识点', description: '第 1–8 章讲解，面向零基础重写。', count: '8 章', href: '/topics/', isNew: true },
-  { title: '期末上机真题', description: '往届期末上机编程题，附参考代码与解析。', count: '16 题', href: '/final-review/past-exams.html', isNew: true },
+  { title: '期末上机真题', description: '往届上机题与配套练习，附参考代码与解析。', count: '29 题', href: '/final-review/past-exams.html', isNew: true },
   { title: '第4章作业', description: '分支、循环与矩阵。', count: '48 题', href: '/assignments/homework-04.html', isNew: true },
   { title: '第二次上机小测', description: '判断、单选、填空、编程。', count: '41 题', href: '/quizzes/quiz-02.html' },
   { title: '第一次上机小测', description: '判断、单选、填空、编程。', count: '42 题', href: '/quizzes/quiz-01.html' }
